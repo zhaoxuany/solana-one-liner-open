@@ -23,8 +23,10 @@ DEFAULT_OUTPUT = "/output/entry.txt"
 
 def main() -> None:
     output_path = sys.argv[1] if len(sys.argv) > 1 else DEFAULT_OUTPUT
-    assert 1 <= len(ENTRY) <= 200, "entry must be 1-200 characters"
-    assert ENTRY.strip(), "entry must not be blank"
+    if not 1 <= len(ENTRY) <= 200:
+        raise ValueError("entry must be 1-200 characters")
+    if not ENTRY.strip():
+        raise ValueError("entry must not be blank")
     os.makedirs(os.path.dirname(output_path) or ".", exist_ok=True)
     with open(output_path, "w", encoding="utf-8") as f:
         f.write(ENTRY)
